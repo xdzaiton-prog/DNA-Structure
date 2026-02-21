@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DNA Structure – Deep Review | Zaid Mtanious</title>
+
+<style>
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background:#0a1f44;
+color:white;
+scroll-behavior:smooth;
+overflow-x:hidden;
+}
+
+/* Floating DNA background */
+.dna{
+position:absolute;
+font-size:18px;
+opacity:0.05;
+animation:float linear infinite;
+pointer-events:none;
+color:white;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+/* Layout */
+.wrapper{
+display:flex;
+}
+
+/* Side Navigation */
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+height:100vh;
+width:200px;
+background:#071733;
+padding-top:60px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+text-decoration:none;
+padding:15px 20px;
+transition:0.3s;
+font-weight:500;
+}
+
+.sidebar a:hover{
+background:#0f2b5c;
+}
+
+.content{
+margin-left:200px;
+width:100%;
+}
+
+section{
+min-height:100vh;
+padding:80px 8%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+/* Headings */
+h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+h2{
+font-size:30px;
+margin-bottom:20px;
+color:#9ecbff;
+}
+
+/* Cards */
+.card{
+background:rgba(255,255,255,0.05);
+padding:30px;
+border-radius:10px;
+line-height:1.7;
+}
+
+/* Two column layout */
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+@media(max-width:900px){
+.grid{grid-template-columns:1fr;}
+.sidebar{display:none;}
+.content{margin-left:0;}
+}
+
+/* DNA Ribbon SVG style */
+.ribbon{
+display:flex;
+justify-content:center;
+margin-top:40px;
+}
+
+.basepair{
+display:flex;
+justify-content:center;
+gap:30px;
+font-size:28px;
+margin-top:20px;
+cursor:pointer;
+}
+
+/* Antiparallel arrows */
+.direction{
+font-size:22px;
+margin-top:20px;
+}
+
+.arrow{
+display:inline-block;
+animation:slide 1.5s infinite alternate;
+color:#9ecbff;
+}
+
+@keyframes slide{
+from{transform:translateX(0);}
+to{transform:translateX(12px);}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<80;i++){
+let dna=document.createElement("div");
+dna.className="dna";
+dna.innerText="🧬";
+dna.style.left=Math.random()*100+"vw";
+dna.style.fontSize=(12+Math.random()*18)+"px";
+dna.style.animationDuration=(15+Math.random()*20)+"s";
+document.body.appendChild(dna);
+}
+</script>
+
+<div class="wrapper">
+
+<div class="sidebar">
+<a href="#intro">Introduction</a>
+<a href="#double">Double Helix</a>
+<a href="#nucleotide">Nucleotide</a>
+<a href="#bonds">Bonds</a>
+<a href="#groove">Grooves</a>
+<a href="#antiparallel">Antiparallel</a>
+<a href="#history">Discovery</a>
+<a href="#references">References</a>
+</div>
+
+<div class="content">
+
+<section id="intro">
+<h1>DNA Structure – Deep Review</h1>
+<p>Zaid Mtanious – 12BB</p>
+
+<div class="card">
+DNA (Deoxyribonucleic Acid) is the hereditary material in living organisms.
+It stores biological information in the sequence of nitrogen bases.
+This information controls protein synthesis, growth, repair, regulation,
+and inheritance across generations.
+</div>
+</section>
+
+<section id="double">
+<h2>Double Helix Structure</h2>
+
+<div class="grid">
+<div class="card">
+DNA forms a double helix composed of two strands twisted around each other.
+The sides consist of a sugar–phosphate backbone,
+while the center contains complementary base pairs.
+The helix diameter is approximately 2 nanometers,
+and one full turn occurs every 10 base pairs.
+</div>
+
+<div class="card">
+Stability arises from:
+• Hydrogen bonding between bases  
+• Base stacking interactions  
+• Hydrophobic forces between nitrogen bases  
+GC-rich regions are more stable due to 3 hydrogen bonds.
+</div>
+</div>
+
+<div class="basepair" onclick="togglePair()">
+<span id="leftBase">A</span>
+—
+<span id="rightBase">T</span>
+</div>
+
+</section>
+
+<section id="nucleotide">
+<h2>Nucleotide Structure</h2>
+
+<div class="grid">
+<div class="card">
+DNA is composed of repeating units called nucleotides.
+Each nucleotide contains:
+• A phosphate group  
+• A 5-carbon deoxyribose sugar  
+• A nitrogenous base  
+
+The base attaches at the 1′ carbon,
+and the phosphate attaches at the 5′ carbon.
+</div>
+
+<div class="card">
+Bases:
+Adenine (A) & Guanine (G) → Purines (two rings)  
+Cytosine (C) & Thymine (T) → Pyrimidines (one ring)
+</div>
+</div>
+
+</section>
+
+<section id="bonds">
+<h2>Chemical Bonds</h2>
+
+<div class="card">
+Phosphodiester bonds are strong covalent bonds linking
+the 3′ hydroxyl group of one sugar
+to the 5′ phosphate group of the next nucleotide.
+They form the backbone of DNA.
+</div>
+
+<div class="card">
+Hydrogen bonds connect complementary bases:
+A–T form 2 hydrogen bonds  
+C–G form 3 hydrogen bonds
+</div>
+
+</section>
+
+<section id="groove">
+<h2>Major & Minor Grooves</h2>
+
+<div class="grid">
+<div class="card">
+Major Groove:
+Wider region of the helix where most DNA-binding proteins attach.
+</div>
+
+<div class="card">
+Minor Groove:
+Narrower region with limited accessibility.
+</div>
+</div>
+
+</section>
+
+<section id="antiparallel">
+<h2>Antiparallel Orientation</h2>
+
+<div class="card">
+DNA strands run in opposite directions:
+<div class="direction">
+5′ <span class="arrow">→</span> 3′
+</div>
+<div class="direction">
+3′ <span class="arrow">→</span> 5′
+</div>
+DNA polymerase synthesizes DNA only in the 5′ → 3′ direction.
+</div>
+
+</section>
+
+<section id="history">
+<h2>Historical Discovery</h2>
+
+<div class="card">
+In 1953, Watson and Crick proposed the double helix model,
+based on X-ray diffraction data produced by Rosalind Franklin.
+This discovery formed the foundation of modern molecular biology.
+</div>
+
+</section>
+
+<section id="references">
+<h2>References</h2>
+
+<div class="card">
+Campbell Biology (Reese et al.)  
+<br>
+Molecular Biology of the Cell (Alberts et al.)  
+<br>
+NCBI – National Center for Biotechnology Information  
+</div>
+
+</section>
+
+</div>
+</div>
+
+<script>
+function togglePair(){
+let left=document.getElementById("leftBase");
+let right=document.getElementById("rightBase");
+if(left.innerText==="A"){
+left.innerText="C";
+right.innerText="G";
+}else{
+left.innerText="A";
+right.innerText="T";
+}
+}
+</script>
+
+</body>
+</html>
